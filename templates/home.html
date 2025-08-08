@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Input</title>
+</head>
+<body>
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <h2>Enter Your Name</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Your name" required>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
